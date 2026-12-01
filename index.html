@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny Christmas · How Australia Celebrates</title>
+<meta name="description" content="Snowmen swapped for sunblock: discover how Australia and Oceania celebrate Christmas in the middle of summer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aqua: #12b8c9;
+    --ocean: #06607f;
+    --deep: #053a52;
+    --sand: #f6dc9b;
+    --gold: #f2b84b;
+    --coral: #ff6a55;
+    --cream: #fffaf0;
+    --ink: #11323f;
+    --radius: 22px;
+    --head: 'Fraunces', Georgia, serif;
+    --body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); color: var(--ink); background: var(--cream); line-height: 1.65; overflow-x: hidden; }
+  h1, h2, h3, h4 { font-family: var(--head); line-height: 1.15; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 92%); margin-inline: auto; }
+
+  /* ---------- NAV ---------- */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+        padding: .8rem 4%; transition: background .3s, box-shadow .3s; }
+  nav.scrolled { background: rgba(5,58,82,.92); backdrop-filter: blur(8px); box-shadow: 0 4px 20px rgba(0,0,0,.2); }
+  .logo { font-family: var(--head); font-weight: 800; color: #fff; text-decoration: none; font-size: 1.25rem; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav ul a { color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; opacity: .9; }
+  nav ul a:hover { color: var(--gold); opacity: 1; }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 100vh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden;
+          background: linear-gradient(180deg, #ff9b6a 0%, #ffcf7a 28%, #7fd8e6 62%, var(--aqua) 100%); padding: 7rem 1rem 9rem; }
+  .sun { position: absolute; top: 9%; left: 50%; translate: -50% 0; width: 220px; height: 220px; border-radius: 50%;
+         background: radial-gradient(circle, #fff7c2 0%, #ffd95e 45%, #ffb43b 70%, transparent 71%); box-shadow: 0 0 120px 60px rgba(255,214,102,.55); animation: pulse 5s ease-in-out infinite; }
+  @keyframes pulse { 50% { scale: 1.07; } }
+  .hero-inner { position: relative; z-index: 3; max-width: 820px; }
+  .badge { display: inline-block; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); padding: .35rem 1rem; border-radius: 999px; font-weight: 700; letter-spacing: .08em; font-size: .8rem; text-transform: uppercase; backdrop-filter: blur(4px); }
+  .hero h1 { font-size: clamp(2.8rem, 8vw, 5.8rem); font-weight: 800; margin: 1rem 0; text-shadow: 0 4px 24px rgba(5,58,82,.45); }
+  .hero h1 em { font-style: normal; color: var(--deep); background: linear-gradient(transparent 62%, rgba(255,255,255,.55) 62%); }
+  .hero p.lead { font-size: clamp(1.05rem, 2.2vw, 1.35rem); max-width: 640px; margin: 0 auto 2rem; text-shadow: 0 2px 12px rgba(5,58,82,.5); }
+  .btn { display: inline-block; background: var(--coral); color: #fff; font-weight: 800; padding: .95rem 2.1rem; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; font-size: 1.05rem; font-family: inherit;
+         box-shadow: 0 8px 0 #c94a39, 0 14px 24px rgba(0,0,0,.25); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(3px); box-shadow: 0 5px 0 #c94a39, 0 9px 18px rgba(0,0,0,.25); }
+  .btn.ghost { background: transparent; box-shadow: none; border: 2px solid #fff; margin-left: .6rem; }
+  .btn.ghost:hover { background: rgba(255,255,255,.18); transform: none; box-shadow: none; }
+
+  .float { position: absolute; font-size: 2.4rem; z-index: 2; animation: bob 6s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgba(0,0,0,.2)); }
+  @keyframes bob { 50% { translate: 0 -22px; rotate: 8deg; } }
+
+  .waves { position: absolute; bottom: -1px; left: 0; width: 100%; height: 150px; z-index: 4; }
+  .waves .w { animation: drift 14s linear infinite; }
+  .waves .w2 { animation-duration: 22s; animation-direction: reverse; opacity: .6; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+
+  .santa-surf { position: absolute; bottom: 70px; left: -140px; z-index: 5; font-size: 3.2rem; animation: surf 16s linear infinite; white-space: nowrap; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+  @keyframes surf { 0% { left: -140px; translate: 0 0; rotate: -4deg; } 25% { translate: 0 -16px; rotate: 4deg; } 50% { translate: 0 0; rotate: -4deg; } 75% { translate: 0 -16px; rotate: 4deg; } 100% { left: 108%; translate: 0 0; rotate: -4deg; } }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown { background: var(--deep); color: #fff; padding: 2.5rem 0; text-align: center; }
+  .countdown h2 { font-size: 1.4rem; margin-bottom: 1.2rem; color: var(--gold); }
+  .timer { display: flex; justify-content: center; gap: clamp(.6rem, 3vw, 1.8rem); flex-wrap: wrap; }
+  .timer div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: .9rem 1.2rem; min-width: 92px; }
+  .timer b { display: block; font-family: var(--head); font-size: 2.2rem; }
+  .timer small { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; opacity: .75; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 5.5rem 0; }
+  .eyebrow { color: var(--coral); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+  .title { font-size: clamp(2rem, 5vw, 3.2rem); margin: .4rem 0 1rem; color: var(--deep); }
+  .sub { max-width: 680px; font-size: 1.1rem; opacity: .85; }
+  .center { text-align: center; } .center .sub { margin-inline: auto; }
+
+  /* flip intro */
+  .flip { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .flip .side { border-radius: var(--radius); padding: 2rem; position: relative; overflow: hidden; }
+  .flip .north { background: linear-gradient(160deg, #dfeaf5, #b9cde3); color: #274560; }
+  .flip .south { background: linear-gradient(160deg, #ffe39a, #ff9b6a); color: #5a2410; }
+  .flip .side h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+  .flip .side .big { font-size: 4rem; display: block; margin-bottom: .4rem; }
+  .flip ul { list-style: none; } .flip li { padding: .25rem 0; font-weight: 600; }
+  @media (max-width: 700px) { .flip { grid-template-columns: 1fr; } }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+  .stat { background: #fff; border-radius: var(--radius); padding: 1.6rem; text-align: center; box-shadow: 0 10px 30px rgba(6,96,127,.1); }
+  .stat b { font-family: var(--head); font-size: 2.6rem; color: var(--coral); display: block; }
+  .stat span { font-weight: 700; opacity: .8; }
+
+  /* ---------- HUNT SCENE ---------- */
+  .hunt { background: linear-gradient(180deg, var(--cream), #e8f8fb); }
+  .hunt-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.6rem 0 1rem; }
+  .progress { flex: 1; min-width: 220px; height: 14px; background: #cfeaf0; border-radius: 99px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--aqua), var(--gold), var(--coral)); transition: width .5s; }
+  .count { font-weight: 800; color: var(--ocean); }
+  .scene { position: relative; height: clamp(430px, 62vw, 620px); border-radius: 30px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,58,82,.3);
+           background: linear-gradient(180deg, #8fe0ee 0%, #cdf3f7 38%, #19b2c6 38%, #0b8fb0 62%, var(--sand) 62%, #efc979 100%); }
+  .scene::before { content: ''; position: absolute; top: 6%; right: 8%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #fff6b8, #ffd24d); box-shadow: 0 0 60px 24px rgba(255,220,100,.7); }
+  .scene::after { content: ''; position: absolute; left: 0; right: 0; top: 60.5%; height: 4%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.7) 0 40px, transparent 40px 70px); opacity: .55; filter: blur(2px); }
+  .cloud { position: absolute; font-size: 3rem; opacity: .85; animation: cloud 40s linear infinite; }
+  @keyframes cloud { from { left: -10%; } to { left: 110%; } }
+  .spot { position: absolute; z-index: 5; translate: -50% -50%; border: none; background: rgba(255,255,255,.0); font-size: clamp(2rem, 5.4vw, 3.4rem); cursor: pointer; border-radius: 50%; padding: .2rem;
+          filter: drop-shadow(0 6px 5px rgba(0,0,0,.3)); transition: transform .2s; animation: hint 3s ease-in-out infinite; }
+  .spot:nth-of-type(odd) { animation-delay: -1.2s; }
+  @keyframes hint { 50% { transform: translateY(-8px) scale(1.06); } }
+  .spot:hover, .spot:focus-visible { transform: scale(1.3) rotate(-6deg); animation: none; outline: none; }
+  .spot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.85); opacity: 0; transition: opacity .2s; }
+  .spot:hover::after, .spot:focus-visible::after { opacity: 1; }
+  .spot.found { animation: none; }
+  .spot.found::before { content: '✔'; position: absolute; top: -4px; right: -4px; background: #1fb76a; color: #fff; font-size: .9rem; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: system-ui; }
+  .hint-text { text-align: center; margin-top: 1rem; font-weight: 700; color: var(--ocean); }
+
+  /* ---------- CARDS ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; margin-top: 3rem; }
+  .card { background: #fff; border-radius: var(--radius); padding: 1.8rem; box-shadow: 0 10px 30px rgba(6,96,127,.1); border-top: 6px solid var(--c, var(--aqua));
+          transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(6,96,127,.2); }
+  .card .ico { font-size: 3rem; display: inline-block; transition: transform .3s; }
+  .card:hover .ico { transform: rotate(-10deg) scale(1.15); }
+  .card h3 { font-size: 1.35rem; margin: .5rem 0 .2rem; color: var(--deep); }
+  .card .tag { color: var(--coral); font-weight: 800; font-size: .85rem; margin-bottom: .6rem; }
+  .card p { font-size: .98rem; }
+
+  /* ---------- TIMELINE ---------- */
+  .history { background: var(--deep); color: #fff; position: relative; overflow: hidden; }
+  .history .title { color: #fff; } .history .eyebrow { color: var(--gold); }
+  .timeline { position: relative; margin: 3rem auto 0; max-width: 820px; padding-left: 2.2rem; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 4px; background: linear-gradient(var(--gold), var(--coral), var(--aqua)); border-radius: 4px; }
+  .event { position: relative; margin-bottom: 2.4rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+  .event::before { content: ''; position: absolute; left: -2.2rem; top: 1.7rem; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); border: 5px solid var(--deep); box-shadow: 0 0 0 3px var(--gold); }
+  .event .year { font-family: var(--head); font-size: 2rem; color: var(--gold); font-weight: 800; }
+  .event h3 { margin: .1rem 0 .4rem; font-size: 1.3rem; }
+
+  /* ---------- PALETTE / CTA ---------- */
+  .cta { background: linear-gradient(135deg, var(--aqua), var(--ocean)); color: #fff; text-align: center; }
+  .cta h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+  .cta p { max-width: 600px; margin: 0 auto 2rem; font-size: 1.15rem; }
+  #greeting { min-height: 2.2rem; margin-top: 1.4rem; font-family: var(--head); font-size: 1.5rem; color: var(--gold); }
+
+  footer { background: #032636; color: #b6d5e0; text-align: center; padding: 2.4rem 1rem; font-size: .95rem; }
+
+  /* ---------- MODAL ---------- */
+  dialog { border: none; border-radius: 28px; padding: 0; width: min(560px, 92vw); margin: auto; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+  dialog::backdrop { background: rgba(5,58,82,.65); backdrop-filter: blur(4px); }
+  dialog[open] { animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop { from { scale: .7; opacity: 0; } }
+  .m-head { background: linear-gradient(135deg, var(--c, var(--aqua)), var(--ocean)); color: #fff; padding: 1.8rem 2rem 1.3rem; position: relative; }
+  .m-head .ico { font-size: 4rem; display: block; }
+  .m-head h3 { font-size: 1.8rem; }
+  .m-head small { opacity: .9; font-weight: 700; }
+  .m-body { padding: 1.6rem 2rem 2rem; background: var(--cream); }
+  .m-body ul { margin: .8rem 0 0 1.2rem; } .m-body li { margin-bottom: .6rem; }
+  .close { position: absolute; top: 1rem; right: 1rem; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,.25); color: #fff; font-size: 1.3rem; cursor: pointer; }
+  .close:hover { background: rgba(255,255,255,.45); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; translate: 0 36px; transition: opacity .8s, translate .8s; }
+  .reveal.in { opacity: 1; translate: 0 0; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 120px; background: var(--deep); color: #fff; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 800; z-index: 100; transition: translate .5s cubic-bezier(.2,1.4,.4,1); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .toast.show { translate: -50% 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo">Sunny <span>Christmas</span> ☀️</a>
+  <ul>
+    <li><a href="#flip">The Flip</a></li>
+    <li><a href="#hunt">Scavenger Hunt</a></li>
+    <li><a href="#traditions">Traditions</a></li>
+    <li><a href="#history">History</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="sun"></div>
+  <span class="float" style="left:8%; top:30%">🌴</span>
+  <span class="float" style="right:9%; top:26%; animation-delay:-2s">🐚</span>
+  <span class="float" style="left:16%; bottom:28%; animation-delay:-4s">🏐</span>
+  <span class="float" style="right:15%; bottom:30%; animation-delay:-1s">🦘</span>
+
+  <div class="hero-inner">
+    <span class="badge">Australia &amp; Oceania · December</span>
+    <h1>Christmas, <em>Down Under</em></h1>
+    <p class="lead">Snowmen are swapped for sunblock, wool sweaters for boardshorts, and the “winter wonderland” is a sparkling beach in 30°C+ heat.</p>
+    <a href="#hunt" class="btn">Start the Beach Hunt 🏖️</a>
+    <a href="#traditions" class="btn ghost">See Traditions</a>
+  </div>
+
+  <div class="santa-surf" aria-hidden="true">🎅🏄</div>
+
+  <svg class="waves" viewBox="0 0 2880 150" preserveAspectRatio="none" aria-hidden="true">
+    <g class="w w2"><path fill="#0b8fb0" d="M0 70 Q180 10 360 70 T720 70 T1080 70 T1440 70 T1800 70 T2160 70 T2520 70 T2880 70 V150 H0Z"/></g>
+    <g class="w"><path fill="#fffaf0" d="M0 95 Q180 45 360 95 T720 95 T1080 95 T1440 95 T1800 95 T2160 95 T2520 95 T2880 95 V150 H0Z"/></g>
+  </svg>
+</header>
+
+<!-- COUNTDOWN -->
+<div class="countdown">
+  <div class="wrap">
+    <h2>🎄 Days until the big summer feast</h2>
+    <div class="timer" id="timer">
+      <div><b id="d">--</b><small>Days</small></div>
+      <div><b id="h">--</b><small>Hours</small></div>
+      <div><b id="m">--</b><small>Minutes</small></div>
+      <div><b id="s">--</b><small>Seconds</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- THE FLIP -->
+<section id="flip">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">A world turned upside down</span>
+      <h2 class="title">When it's winter up north, it's summer here</h2>
+      <p class="sub">December lands squarely in the middle of the Southern Hemisphere summer. Australia and much of Oceania flip the traditional winter wonderland completely on its head.</p>
+    </div>
+
+    <div class="flip reveal">
+      <div class="side north">
+        <span class="big">⛄</span>
+        <h3>Northern Hemisphere</h3>
+        <ul><li>❄️ Snow &amp; frost</li><li>🧣 Heavy wool sweaters</li><li>🔥 Roaring fireplaces</li><li>🦃 Hot roast dinners</li></ul>
+      </div>
+      <div class="side south">
+        <span class="big">🏖️</span>
+        <h3>Australia &amp; Oceania</h3>
+        <ul><li>☀️ Sunblock &amp; sunshine</li><li>🩳 Boardshorts &amp; thongs</li><li>🌊 Ocean dips &amp; sea breezes</li><li>🦐 Cold prawns &amp; pavlova</li></ul>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b data-count="30" data-suffix="°C+">0</b><span>typical Christmas Day heat (86°F)</span></div>
+      <div class="stat"><b data-count="20" data-suffix="hrs">0</b><span>a koala's daily snooze</span></div>
+      <div class="stat"><b data-count="6" data-suffix=" boomers">0</b><span>kangaroos pulling Santa's sleigh</span></div>
+      <div class="stat"><b data-count="1788" data-suffix="">0</b><span>year of the first sweaty Aussie Christmas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUNT -->
+<section class="hunt" id="hunt">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Interactive</span>
+      <h2 class="title">The Sunny Christmas Scavenger Hunt</h2>
+      <p class="sub">Ten Aussie Christmas treasures are hiding on this beach. Tap each one to uncover its story!</p>
+    </div>
+
+    <div class="hunt-bar reveal">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="count"><span id="found">0</span> / 10 found</div>
+    </div>
+
+    <div class="scene reveal" id="scene" aria-label="Interactive Australian beach scene">
+      <span class="cloud" style="top:8%; animation-delay:-5s">☁️</span>
+      <span class="cloud" style="top:20%; animation-delay:-22s; font-size:2.2rem">☁️</span>
+    </div>
+    <p class="hint-text">👆 Look closely: some are in the sky, some in the sea, some on the sand.</p>
+  </div>
+</section>
+
+<!-- TRADITIONS -->
+<section id="traditions">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">The full list</span>
+      <h2 class="title">Ten Traditions of an Aussie Summer Christmas</h2>
+      <p class="sub">From kangaroo-powered sleighs to surfing Santas, here's everything that makes an Oceania Christmas unforgettable.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">From sweating to surfing</span>
+      <h2 class="title">How Christmas learned to love the heat</h2>
+    </div>
+    <div class="timeline">
+      <div class="event reveal">
+        <div class="year">1788</div>
+        <h3>🚢 Sweating in Wool</h3>
+        <p>Christmas in Australia began with British settlers trying (and sweating) to recreate cold European traditions in the blazing summer heat.</p>
+      </div>
+      <div class="event reveal">
+        <div class="year">1915</div>
+        <h3>🏄 Duke Kahanamoku Arrives</h3>
+        <p>Australia's beach culture boomed, especially following the visit of Hawaiian surfing pioneer Duke Kahanamoku. Locals finally embraced the weather and took the holidays to the waves.</p>
+      </div>
+      <div class="event reveal">
+        <div class="year">1960s</div>
+        <h3>🦘 The Six White Boomers</h3>
+        <p>A classic Aussie Christmas carol immortalised kangaroos as Santa's outback sleigh team, proving you don't need snow to make holiday magic.</p>
+      </div>
+      <div class="event reveal">
+        <div class="year">Today</div>
+        <h3>🎅 Surfing Santas</h3>
+        <p>Dozens of “Surfing Santas” paddle out in full red suits and white beards on Christmas morning, officially kicking off the holidays in true sun-soaked style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap reveal">
+    <h2>Forget pine cones. Bring on the seashells. 🐚</h2>
+    <p>Coastal homes across Australia and the Pacific Islands decorate with bleached seashells, driftwood, starfish and tropical flowers: a holiday defined by sunshine, ocean tides and barefoot celebrations.</p>
+    <button class="btn" id="wish">Send a Sunny Greeting 🎁</button>
+    <div id="greeting" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  Made with ☀️ for a summer Christmas · Merry Christmas from Down Under! 🎄🏖️
+</footer>
+
+<!-- MODAL -->
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="m-head" id="mHead">
+    <button class="close" id="mClose" aria-label="Close">✕</button>
+    <span class="ico" id="mIco"></span>
+    <h3 id="mTitle"></h3>
+    <small id="mSub"></small>
+  </div>
+  <div class="m-body" id="mBody"></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- CONTENT ---------- */
+const ITEMS = [
+  { id:'kangaroo', e:'🦘', t:'Kangaroo', s:"Santa's Six White Boomers", c:'#e0873a', x:14, y:78,
+    p:"Forget Rudolph and his flying reindeer. In the scorching Australian Outback, Santa gives his Arctic team the day off and hitches his sleigh to the <b>Six White Boomers</b> (large male kangaroos). Immortalised in a classic 1960s Aussie Christmas carol, these rugged marsupials bound across the red desert dust to deliver presents, proving you don't need snow to make holiday magic happen." },
+  { id:'pavlova', e:'🍰', t:'Pavlova', s:'The Ultimate Showstopper Dessert', c:'#ff6a8a', x:38, y:90,
+    p:"No Aussie or Kiwi Christmas table is complete without a Pavlova: a crispy-on-the-outside, marshmallow-soft-on-the-inside meringue cake topped with mountains of whipped cream and fresh summer fruits like kiwifruit, strawberries and passionfruit. Named after the Russian ballerina Anna Pavlova during her 1920s tour, it's light, sweet, and sparks a friendly, decades-long rivalry between Australia and New Zealand over who actually invented it first." },
+  { id:'prawns', e:'🦐', t:'Prawns', s:'The Feast of the Sea', c:'#ff7a59', x:60, y:80,
+    p:"While the rest of the world roasts turkeys in hot ovens, Australians line up at fish markets at dawn on Christmas Eve for kilos of fresh, cold <b>King Prawns</b>. Peeling fresh prawns with a cold drink in hand is practically a national holiday sport, offering a refreshing, fuss-free feast that keeps the kitchen cool during a summer heatwave." },
+  { id:'opera', e:'🏛️', t:'Sydney Opera House', s:'Carols by the Harbour', c:'#2a7fd4', x:50, y:41,
+    p:"The iconic sails of the Sydney Opera House serve as the ultimate backdrop for festive light projections, orchestral holiday concerts and waterfront celebrations. Instead of bundling up in a snowy town square, thousands of locals and tourists gather around Sydney Harbour in summer attire to sing carols under the warm southern stars, watching boats decked out in fairy lights glide past." },
+  { id:'koala', e:'🐨', t:'Koala', s:'The Sleepy Holiday Mascot', c:'#7a8fa6', x:88, y:62,
+    p:"You'll spot koalas wearing tiny Santa hats on almost every Australian greeting card, wrapping paper and tree ornament. Because koalas sleep up to 20 hours a day tucked into eucalyptus branches, they perfectly embody the laid-back, post-Christmas-lunch “food coma” vibe that takes over Australian households every December 25th." },
+  { id:'bbq', e:'🍖', t:'Christmas BBQ by the Beach', s:'“Throw another shrimp on the barbie”', c:'#d9482b', x:78, y:84,
+    p:"Instead of gathering around a fireplace, Aussie families pack up their eskies (coolers), portable grills and folding chairs for a <b>Christmas BBQ by the beach</b>. Sausages (“snags”), steaks and seafood sizzle over open grills right beside the ocean, blending the smoky aroma of a backyard cookout with salty sea breezes." },
+  { id:'boomerang', e:'🪃', t:'Boomerang', s:'Gifts That Always Come Back', c:'#b8742a', x:24, y:20,
+    p:"A uniquely Australian stocking stuffer, the boomerang represents both the ancient Indigenous heritage of the land and the joyful spirit of giving. Whether painted with traditional dot art or brightly coloured festive designs, throwing a boomerang in the park after lunch is a classic way to burn off dessert. And unlike other gifts, this one is guaranteed to come right back to you." },
+  { id:'ball', e:'🏐', t:'Beach Ball', s:'Backyard & Sand Games', c:'#ffb02e', x:64, y:62,
+    p:"In Oceania, holiday “snowball fights” are replaced by chaotic games of beach volleyball, water balloon tosses and <b>backyard cricket</b> using a brightly coloured beach ball or tennis ball. When you have the whole family gathered in 35°C heat, inflatable beach toys become essential holiday gear for keeping kids and adults entertained between dips in the ocean." },
+  { id:'surf', e:'🏄', t:'Surfboard', s:'History & Surf-Clad Santas', c:'#12b8c9', x:28, y:54,
+    p:"<ul><li><b>The History:</b> Christmas in Australia originally started in 1788 with British settlers trying (and sweating) to recreate cold European traditions in the blazing summer heat. By the early 20th century, as Australia's famous beach culture boomed (especially following the 1915 visit of Hawaiian surfing pioneer Duke Kahanamoku), locals finally embraced the weather and took the holidays to the waves.</li><li><b>The Tradition Today:</b> It's a beloved coastal tradition to see dozens of <b>“Surfing Santas”</b> paddle out into the waves in full red suits and white beards on Christmas morning, officially kicking off the holidays in true sun-soaked style.</li></ul>" },
+  { id:'shells', e:'🐚', t:'Shells & Beach Balls', s:'Representing a Beach Christmas', c:'#e8918a', x:9, y:92,
+    p:"Forget pine cones, holly and mistletoe. Coastal homes across Australia and the Pacific Islands decorate their tables and Christmas trees with <b>bleached seashells, driftwood, starfish and tropical flowers</b>. Paired with bright beach balls and ocean-blue ornaments, these coastal decorations capture the magic of an Oceania Christmas: a holiday defined by sunshine, ocean tides and barefoot celebrations." }
+];
+
+/* ---------- BUILD CARDS + SCENE ---------- */
+const grid = document.getElementById('grid');
+const scene = document.getElementById('scene');
+ITEMS.forEach(it => {
+  const card = document.createElement('article');
+  card.className = 'card reveal';
+  card.style.setProperty('--c', it.c);
+  const isList = it.p.startsWith('<ul>');
+  card.innerHTML = `<span class="ico">${it.e}</span><h3>${it.t}</h3><div class="tag">${it.s}</div>${isList ? it.p : `<p>${it.p}</p>`}`;
+  grid.appendChild(card);
+
+  const b = document.createElement('button');
+  b.className = 'spot';
+  b.id = 'spot-' + it.id;
+  b.style.left = it.x + '%';
+  b.style.top = it.y + '%';
+  b.setAttribute('aria-label', 'Discover: ' + it.t);
+  b.textContent = it.e;
+  b.addEventListener('click', () => openModal(it, b));
+  scene.appendChild(b);
+});
+
+/* ---------- MODAL + HUNT ---------- */
+const modal = document.getElementById('modal');
+const foundSet = new Set();
+function openModal(it, btn) {
+  document.getElementById('mHead').style.setProperty('--c', it.c);
+  document.getElementById('mIco').textContent = it.e;
+  document.getElementById('mTitle').textContent = it.t;
+  document.getElementById('mSub').textContent = it.s;
+  document.getElementById('mBody').innerHTML = it.p.startsWith('<ul>') ? it.p : `<p>${it.p}</p>`;
+  modal.showModal();
+  if (!foundSet.has(it.id)) {
+    foundSet.add(it.id);
+    btn.classList.add('found');
+    document.getElementById('found').textContent = foundSet.size;
+    document.getElementById('bar').style.width = (foundSet.size * 10) + '%';
+    if (foundSet.size === ITEMS.length) setTimeout(celebrate, 500);
+  }
+}
+document.getElementById('mClose').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3800);
+}
+function celebrate() {
+  modal.close();
+  toast('🎉 You found all 10! Merry Christmas, mate!');
+  confetti();
+}
+
+/* ---------- CONFETTI ---------- */
+function confetti() {
+  const colors = ['#12b8c9', '#f2b84b', '#ff6a55', '#fffaf0', '#1fb76a'];
+  const emojis = ['🎄', '☀️', '🐚', '🦘', '🎁', '🌊'];
+  for (let i = 0; i < 70; i++) {
+    const el = document.createElement('div');
+    const isEmoji = i % 5 === 0;
+    el.textContent = isEmoji ? emojis[Math.floor(Math.random() * emojis.length)] : '';
+    Object.assign(el.style, {
+      position: 'fixed', top: '-30px', left: Math.random() * 100 + 'vw', zIndex: 200, pointerEvents: 'none',
+      width: isEmoji ? 'auto' : '10px', height: isEmoji ? 'auto' : '14px', fontSize: '1.6rem',
+      background: isEmoji ? 'none' : colors[Math.floor(Math.random() * colors.length)], borderRadius: '2px'
+    });
+    document.body.appendChild(el);
+    const dur = 2200 + Math.random() * 2200;
+    el.animate([
+      { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${(Math.random() - .5) * 200}px, 105vh) rotate(${Math.random() * 900}deg)`, opacity: .9 }
+    ], { duration: dur, easing: 'cubic-bezier(.3,.6,.5,1)' }).onfinish = () => el.remove();
+  }
+}
+
+/* ---------- COUNTDOWN ---------- */
+function tick() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+  const isXmas = now.getMonth() === 11 && now.getDate() === 25;
+  if (now > target && !isXmas) target = new Date(now.getFullYear() + 1, 11, 25);
+  if (isXmas) {
+    document.querySelector('.countdown h2').textContent = "🎅 It's Christmas Day! Pass the prawns!";
+    ['d','h','m','s'].forEach(k => document.getElementById(k).textContent = '0');
+    return;
+  }
+  const diff = target - now;
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('d').textContent = Math.floor(diff / 864e5);
+  document.getElementById('h').textContent = pad(Math.floor(diff / 36e5) % 24);
+  document.getElementById('m').textContent = pad(Math.floor(diff / 6e4) % 60);
+  document.getElementById('s').textContent = pad(Math.floor(diff / 1e3) % 60);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- NAV SCROLL ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+
+/* ---------- REVEAL + COUNTERS ---------- */
+function animateCount(el) {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+  const start = performance.now(), dur = 1600;
+  (function step(t) {
+    const p = Math.min((t - start) / dur, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(animateCount);
+    io.unobserve(en.target);
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- GREETINGS ---------- */
+const greetings = [
+  'Merry Christmas, mate! 🎄', 'Have a ripper Christmas! ☀️', 'Happy Christmas! Pass the pav! 🍰',
+  'Season’s greetings from the beach! 🏖️', 'Throw another prawn on the barbie! 🦐', 'G’day and Merry Christmas! 🦘'
+];
+let gi = 0;
+document.getElementById('wish').addEventListener('click', () => {
+  document.getElementById('greeting').textContent = greetings[gi++ % greetings.length];
+  confetti();
+});
+</script>
+</body>
+</html>
